@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Spell Generator</title>
+</head>
+<body>
+    <h1>Wwlcome to theMagical spell generator</h1>
+    <h3>Available Ingridients: </h3>
+    <ul id="IngridientsList">
+        <li>Dragon Scale</li>
+        <li>Phoenix Feather</li>
+        <li>Unicorn Horn</li>
+    </ul>
+    <button id="genButton">Generate Spell</button>
+    <button id="reset-Button">Reset</button>
+    <div id="spellArea">Your magic awaits...</div>
+    <script>
+        const genButton =document.getElementById('genButton');
+        const resetButton = document.getElementById('reset-Button');
+        const spellArea = document.getElementById('spellArea');
+        const IngridientsList = document.getElementById('IngridientsList')
+
+        let count = null;
+         function randomColor(){
+            const letters='ABCDEF0123456789'
+            let color='#'
+            for (let i =0;i<6;i++){
+                color+=letters[math.floor(math.random() *16)];
+            }
+            return color
+         }
+         genButton.addEventListener('click',()=>{
+            clearInterval(count);
+
+            let countDown=3;
+            spellArea.textContent=countDown;
+            spellArea.style.backgroundColor='#ffffff';
+
+            count=setInterval(()=>{
+                if (countDown>0){
+                    spellArea.textContent=countDown;
+                   
+
+                    }else{
+                        clearInterval(countDown)
+                        const randomIndex=math.floor(math.random()*ingridients.length);
+                        const chosenIngridients = ingridients[randomIndex];
+
+                        spellArea.textContent='{chosenIngridients} Spell';
+                        spellArea.style.backgroundColor = getRandomColor();
+
+                    }
+                }
+            },1000);
+         
+         resetButton.addEventListener('click', ()=>{
+            clearInterval(countDown);
+            spellArea.textContent="your magic waits...";
+            spellArea.style.backgroundColor='#ffffff';
+         })
+    </script>
+    
+</body>
+</html>
